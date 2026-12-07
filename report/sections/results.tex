@@ -1,0 +1,138 @@
+\section{Results}\label{sec:results}
+
+All numbers are on the held-out test split (\NTest{} listings) unless stated. MAE is in 2020 U.S.\ dollars. MdAPE is the median absolute percentage error, and $R^2$ is measured on log price. For every comparison we report the relative change in MAE with a 95\% paired-bootstrap confidence interval (1{,}000 resamples of the test listings). A change counts as real only if its interval excludes zero.
+
+\subsection{How much each data source adds}\label{sec:ladder}
+
+\begin{table}[t]
+\centering\small
+\caption{Ablation ladder on all test listings. Each row adds one group of inputs to the row above. The last two columns are split-conformal 90\% intervals built on each model: coverage, and median width as a percentage of price.}
+\label{tab:ladder}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrr}\toprule
+Model & MAE & MdAPE & $R^2_{\log}$ & within 10\% & Cov.\ 90 & Width\\\midrule
+\tabinput{generated/tab_ladder.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\figfile{fig_ladder}{\linewidth}
+\caption{The ablation ladder. (a) Test MAE. (b) Median width of split-conformal 90\% intervals: better inputs give narrower intervals at the same guaranteed coverage. Gray bars are baselines.}
+\label{fig:ladder}
+\end{figure}
+
+\Cref{tab:ladder} and \cref{fig:ladder} show the ladder. The make/model/year median, roughly what a basic valuation lookup returns, has an MAE of \maeMedian{} and an MdAPE of \mdapeMedian{}. The hedonic ridge regression reaches \maeRidge{}. \input{generated/auto_ladder.tex} The full multimodal model reaches \maeFull{} (MdAPE \mdapeFull{}, $R^2_{\log}=\rsqFull{}$), a \relMedianFull{} change in MAE relative to the median baseline (95\% CI \ciMedianFull{}).
+
+\input{generated/auto_ladder_largest.tex} Trim alone can separate a base work truck from a luxury trim of the same model year. Text can only act on what is left over: the minority of listings whose condition or modifications differ from the norm for their make, model and trim. Its average effect on MAE is therefore bounded by how rare those listings are, and in this run the gain from the description is small. Better inputs also tighten the intervals: at the same guaranteed 90\% coverage, the median interval width falls from \widMedian{} of the price for the median baseline to \widFull{} for the full model.
+
+\begin{table}[t]
+\centering\small
+\caption{Description encoders, each added to the full tabular model (all test listings).}
+\label{tab:textenc}
+\begin{tabular}{lrrr}\toprule
+Encoder & MAE & MdAPE & $R^2_{\log}$\\\midrule
+\tabinput{generated/tab_text_encoders.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Which text encoder.} \Cref{tab:textenc} compares a bag-of-words baseline (TF-IDF + SVD) with two sentence transformers. \input{generated/auto_textenc.tex}The ladder points the same way. Fifteen keyword flags change MAE by \relTabKw{} (95\% CI \ciTabKw{}), while adding the \TextEncoder{} embedding on top of them changes MAE by \relKwText{} (95\% CI \ciKwText{}). In other words, once the keywords are in the model, the dense embedding makes it slightly worse rather than better. A likely explanation, which we did not test directly, is that dealer descriptions are dominated by boilerplate (``Recent arrival!'', ``financing available''), so the informative content is a few short phrases that explicit flags capture and that a 32-dimensional summary of the whole text dilutes.
+
+\subsection{Do photos and text help beyond make, model and year?}\label{sec:photo}
+\ifphotos
+To compare modalities fairly, every model in \cref{tab:photo} is trained and tested on the same listings: those with a usable photo (\PhotoTrainN{} training, \PhotoTestN{} test). \input{generated/auto_photo.tex}
+
+\begin{table}[t]
+\centering\small
+\caption{Modality ablation on the photo subset (identical train/test listings for every row).}
+\label{tab:photo}
+\begin{tabular}{lrrr}\toprule
+Model & MAE & MdAPE & $R^2_{\log}$\\\midrule
+\tabinput{generated/tab_photo.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\figfile{fig_photo_ablation}{\linewidth}
+\caption{Photo-subset ablation (median absolute percentage error). Photo-only and text-only models show what each modality knows on its own; the lower block shows what each adds to the tabular model.}
+\label{fig:photo}
+\end{figure}
+
+Two contrasts in \cref{fig:photo} are worth separating. \emph{Photo only} (MdAPE \pmdapeImgOnly{}) and \emph{description only} (\pmdapeTextOnly{}) show that each unstructured source carries real price information on its own. A photo identifies the body style, segment and approximate age of a car, and a description often names the model and trim. Most of that information duplicates the structured fields, so the useful question is what each adds \emph{on top of} the tabular model. That is the \emph{tabular + photo} row (\pmdapeTabImg{}, a change of \prelTabImg{} in MAE, 95\% CI \pciTabImg{}) and the \emph{tabular + description} row (\pmdapeTabText{}, \prelTabText{}, CI \pciTabText{}).
+\else
+\input{generated/auto_photo.tex} The text modality is still measured on all listings (\cref{tab:ladder}).
+\fi
+
+\subsection{What the model uses}
+
+\begin{figure}[t]
+\centering\figfile{fig_importance}{\linewidth}
+\caption{Grouped permutation importance: increase in test MAE when all columns of a group are shuffled together\ifphotos{} (photo-subset model)\fi.}
+\label{fig:importance}
+\end{figure}
+
+\Cref{fig:importance} ranks input groups by how much test MAE rises when the group is destroyed. The top three groups for the model trained on all listings are \impAllOne{} (\impAllOneVal{}), \impAllTwo{} (\impAllTwoVal{}) and \impAllThree{} (\impAllThreeVal{}). The description embedding adds \impAllTextEmb{} and title/accident history \impAllHistory{}. These importances measure \emph{reliance}, not causal effect. Because age and year are nearly collinear, for example, the model can lean on either, and permuting one understates the importance of the pair.
+
+\ifphotos
+\begin{table}[t]
+\centering\small
+\caption{Sanity check of zero-shot photo scores against independent labels from the description and the vehicle-history fields (photo subset). AUC 0.5 is chance.}
+\label{tab:zeroshot}
+\begin{tabular}{llrr}\toprule
+CLIP score & Label & AUC & Positives\\\midrule
+\tabinput{generated/tab_zeroshot.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Are the zero-shot photo scores measuring what their prompts claim? We have no hand-labelled damage data, but the description and history fields give independent, if noisy, labels. \Cref{tab:zeroshot} reports how well each CLIP score separates listings with and without the matching label. An AUC well above 0.5 shows that the score tracks the attribute. The labels themselves are weak: an ``accident reported'' car has usually been repaired before it reaches a dealer lot, and dealers photograph the good side of the car. A modest AUC is therefore what we should expect for damage, and it argues for treating the scores as soft evidence, not as a detector.
+\else
+\fi
+
+\subsection{Uncertainty: are the intervals reliable?}\label{sec:intervals}
+
+\begin{table}[t]
+\centering\small
+\caption{Prediction intervals for the full model on the test listings. Width is in dollars (mean) and as a percentage of price (median). The Winkler (interval) score adds $\nicefrac{2}{\alpha}$ times the miss distance to the width; lower is better, and the best calibrated method at each level is in bold.}
+\label{tab:conformal}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}\toprule
+Level & Method & Coverage & Mean width & Med.\ width & Winkler\\\midrule
+\tabinput{generated/tab_conformal.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\figfile{fig_conformal}{\linewidth}
+\caption{(a) Empirical vs nominal coverage on test listings. (b) Coverage of 90\% intervals within each predicted-price quintile. (c) Median interval width by quintile: adaptive methods spend width where prices are harder to predict.}
+\label{fig:conformal}
+\end{figure}
+
+\Cref{tab:conformal} and \cref{fig:conformal} answer the second question of the proposal. \input{generated/auto_conformal.tex} The method with the best Winkler score among those with valid coverage, \AppMethod{}, is the one the web app uses.
+
+Marginal coverage is guaranteed by construction, so the more informative evidence is in panels (b) and (c). Split conformal adds the same log-width to every car, so it can reach 90\% only on average, over-covering some price levels and under-covering others. The adaptive methods narrow the interval where the model is confident and widen it for rare, old or very expensive vehicles. Mondrian calibration targets 90\% within each price quintile; normalized conformal and CQR fall in between (spreads of \spreadNorm{} and \spreadCqr{} points).
+
+\subsection{Underpriced, fair or overpriced}\label{sec:verdicts}
+
+Applying the 80\% interval of the deployed model to the test listings' own prices flags \VerdictUnder{} as underpriced and \VerdictOver{} as overpriced, and calls \VerdictFair{} fair. This matches the 10/80/10 split the guarantee predicts for listings priced like their peers. The rule's \emph{power} needs a ground truth we do not have, so we create one. We multiply each test listing's price by a factor and count how often the verdict changes (\cref{fig:lcpower}b). A listing priced 15\% below its own market price is flagged as underpriced \powUnderFifteen{} of the time, and 30\% below \powUnderThirty{} of the time. Overpricing by 15\% and 30\% is caught \powOverFifteen{} and \powOverThirty{} of the time. Small mispricings are hard to detect because the model's own error is of similar size. The verdict is therefore informative mainly for large deviations, which are also the ones that matter to a buyer.
+
+\begin{table}[t]
+\centering\small
+\caption{Profile of test listings by verdict (means; rates in percent).}
+\label{tab:profile}
+\begin{tabular}{lrrr}\toprule
+ & Underpriced & Fair & Overpriced\\\midrule
+\tabinput{generated/tab_verdict_profile.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\Cref{tab:profile} profiles the three groups. Both flagged groups look different from the fair group in the same direction. They are slightly older, have more miles, report accidents more often, and are less often described as one-owner or clean-history cars. The underpriced group has the highest reported-accident rate. The keyword rates for cosmetic damage, mechanical issues and branded titles differ by fractions of a percentage point between groups, too little to interpret. The model already sees the accident field, so the skew suggests it only partly prices accident history in, or that such cars are simply harder to price in either direction. An ``underpriced'' verdict is a prompt to check the vehicle history, not a guaranteed bargain.
+
+\subsection{Learning curves and error analysis}
+
+\begin{figure}[t]
+\centering\figfile{fig_learning_power}{\linewidth}
+\caption{(a) Test MAE vs number of training listings for three input sets. (b) Share of test listings flagged when their price is shifted by a known percentage.}
+\label{fig:lcpower}
+\end{figure}
+
+With \lcSmallN{} training listings the three models reach MAEs of \lcSmallCore{}, \lcSmallTab{} and \lcSmallTabText{}. With \lcLargeN{} they reach \lcLargeCore{}, \lcLargeTab{} and \lcLargeTabText{} (\cref{fig:lcpower}a). \input{generated/auto_lc.tex}A model limited to four fields cannot separate cars that share them, however many examples it sees, so its curve should flatten first. By age, MdAPE runs from \errAgeYoung{} for cars under three years old to \errAgeOld{} for cars over ten. By price, it is \errDecLow{} in the cheapest decile and \errDecHigh{} in the most expensive. Where old and cheap cars are harder to price, the likely reason is that their value depends on condition, which the structured data barely records. That is where photos and descriptions should help most. Salvage-title cars (\nSalvageTest{} in the test split) have an MdAPE of \errSalvage{}, against \errClean{} for clean titles.
+

@@ -1,0 +1,8 @@
+Objective & \multicolumn{3}{l}{squared error on $\log(\text{price})$; pinball loss for quantiles} \\
+Text: encoder, PCA dims & \multicolumn{3}{l}{\texttt{all-MiniLM-L6-v2}, 32} \\
+Photo: encoder, PCA dims & \multicolumn{3}{l}{\texttt{clip-vit-large-patch14}, 32} \\
+Learning rate $\eta$ & 0.05 & Leaves per tree & 127 \\
+Min.\ listings per leaf & 40 & Feature / row subsampling & 0.8 / 0.8 \\
+$L_2$ leaf penalty $\lambda$ & 1.0 & Max rounds / early stopping & 6,000 / 200 \\
+Rounds used (full model) & 3,519 & Split (train/val/cal/test) & 70/10/10/10\% \\
+Random seed & 42 &  &  \\

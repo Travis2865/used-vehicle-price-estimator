@@ -1,0 +1,82 @@
+\section{Model architecture}\label{sec:method}
+
+\Cref{fig:arch} shows the system. Three encoders turn a listing into one feature vector. A gradient-boosted tree model maps that vector to a point estimate of log price and to conditional quantiles. A conformal calibration step, fit on listings the models never trained on, turns those outputs into intervals with guaranteed coverage. The interval and the asking price then give the verdict.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm and 5mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=7mm, inner sep=3pt, fill=white},
+  inp/.style={box, fill=black!6}, enc/.style={box, fill=blue!7}, mdl/.style={box, fill=orange!12},
+  cal/.style={box, fill=yellow!25}, arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[inp, text width=24mm] (tab) {Structured fields\\\scriptsize make, model, year, miles, trim, title, \dots};
+\node[inp, text width=24mm, below=of tab] (txt) {Description\\\scriptsize free text};
+\node[inp, text width=24mm, below=of txt] (img) {Photos\\\scriptsize 1--12 images};
+\node[enc, text width=27mm, right=of tab] (fe) {Parsing + derived\\\scriptsize age, $\log$ miles, options};
+\node[enc, text width=27mm, right=of txt] (te) {Leakage scrub $\to$ SBERT\\\scriptsize $\to$ PCA$_{32}$ + 15 keyword flags};
+\node[enc, text width=27mm, right=of img] (ie) {CLIP ViT\\\scriptsize $\to$ PCA$_{32}$ + zero-shot scores};
+\node[box, minimum height=30mm, text width=6mm, right=6mm of te] (cat) {$\bm{x}$};
+\node[mdl, text width=23mm, right=6mm of cat, yshift=9mm] (gbm) {LightGBM\\\scriptsize $\hat f(\bm x)\approx\E[\log p\mid\bm x]$};
+\node[mdl, text width=23mm, below=3mm of gbm] (qr) {Quantile GBMs\\\scriptsize $\hat q_{\alpha/2},\ \hat q_{1-\alpha/2}$};
+\node[mdl, text width=23mm, below=3mm of qr] (sg) {Scale GBM $\hat\sigma(\bm x)$};
+\node[cal, text width=24mm, right=6mm of qr] (cp) {Conformal calibration on $\mathcal D_{\text{cal}}$\\\scriptsize $\to[L(\bm x),U(\bm x)]$};
+\node[cal, text width=24mm, below=4mm of cp] (vd) {Verdict\\\scriptsize under / fair / over};
+\node[inp, text width=24mm, above=4mm of cp] (ap) {Asking price $p$};
+\foreach \a/\b in {tab/fe, txt/te, img/ie} \draw[arr] (\a) -- (\b);
+\foreach \a in {fe, te, ie} \draw[arr] (\a.east) -- (cat.west |- \a.east);
+\foreach \b in {gbm, qr, sg} \draw[arr] (cat.east |- \b) -- (\b.west);
+\foreach \a in {gbm, qr, sg} \draw[arr] (\a.east) -- (cp.west);
+\draw[arr] (cp) -- (vd); \draw[arr] (ap.east) -- ++(3mm,0) |- (vd.east);
+\end{tikzpicture}
+\caption{FairPrice architecture. Encoders are frozen and pretrained; only the tree models, the PCA projections and the conformal quantiles are fit, all on separate data splits.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Target and baselines}
+We model $y=\log p$ because price errors are proportional: a \$1{,}000 miss matters far more on a \$5{,}000 car than on a \$60{,}000 truck. Additive errors in log space are multiplicative in dollars, and the residuals are closer to homoscedastic. The \emph{make/model/year median} baseline is the lookup table that valuation guides approximate:
+\begin{equation}
+\hat f_{\text{MMY}}(\bm x)=\operatorname{median}\{y_i : (\text{make},\text{model},\text{year})_i=(\text{make},\text{model},\text{year})\},
+\end{equation}
+backing off to (make, model), then make, then the global median when a cell has fewer than five training listings. The \emph{hedonic ridge} baseline \citep{rosen1974hedonic} is a linear model $y=\bm\beta^\top\phi(\bm x)+\varepsilon$. Its inputs $\phi$ are one-hot make, make$\times$model, year, body type and title status, plus log mileage, age, accident and frame-damage indicators. It is fit by ridge regression, $\min_{\bm\beta}\|\bm y-\Phi\bm\beta\|^2+\lambda\|\bm\beta\|^2$.
+
+\subsection{Description encoder}
+Sentence-BERT \citep{reimers2019sbert} runs a transformer encoder over the tokenized text $t_1,\dots,t_T$ and mean-pools the final hidden states:
+\begin{equation}
+\bm e^{\text{txt}}=\frac{\bm u}{\|\bm u\|},\qquad \bm u=\frac{1}{T}\sum_{k=1}^{T}\bm h_k,\qquad (\bm h_1,\dots,\bm h_T)=\mathrm{Transformer}_\theta(t_1,\dots,t_T).
+\end{equation}
+We use \texttt{\TextEncoder}, a 6-layer MiniLM model distilled from a larger transformer \citep{wang2020minilm}. We compare it with MPNet \citep{song2020mpnet} and with a bag-of-words baseline (TF-IDF on 1--2-grams followed by a 256-dimensional truncated SVD). The self-attention inside these encoders is the mechanism of \citet{vaswani2017attention}, $\mathrm{softmax}(QK^\top/\sqrt{d_k})V$, applied over the description's tokens. Because 384 dense dimensions would swamp a tree learner, we project with PCA fit on training descriptions, $\bm z^{\text{txt}}=W_{32}^\top(\bm e^{\text{txt}}-\bm\mu)$. The first 32 components keep \TextPCAExpl{} of the embedding variance. Listings without a description get missing values, not the embedding of an empty string. Next to this dense code, fifteen regular-expression flags capture phrases that a buyer reads and an embedding may blur, such as ``lift kit'', ``as-is'', ``salvage title'' and ``one owner'' (\cref{tab:groups}).
+
+\subsection{Photo encoder and zero-shot condition scores}
+CLIP \citep{radford2021clip} trains an image encoder $g$ (a Vision Transformer \citep{dosovitskiy2021vit}) and a text encoder $h$ on 400 million image--caption pairs. It is trained with a symmetric contrastive loss that pulls matching image and caption embeddings together and pushes mismatched pairs apart. Because images and sentences share one space, we can score a photo against plain-English descriptions of a condition without any labelled examples. For each attribute $k$ we write a set of positive prompts $\mathcal P_k^+$ (e.g.\ ``a photo of a car with a dented, damaged body panel'') and negative prompts $\mathcal P_k^-$ (``a photo of a car with clean, undamaged body panels''). We average and re-normalize their text embeddings, a prompt ensemble \citep{radford2021clip}, and compute
+\begin{equation}
+s_k(\text{img})=\frac{\exp(100\,\langle g(\text{img}),\bar h_k^+\rangle)}{\exp(100\,\langle g(\text{img}),\bar h_k^+\rangle)+\exp(100\,\langle g(\text{img}),\bar h_k^-\rangle)}\in[0,1].
+\end{equation}
+The eight attributes are damage, rust, lifted stance, aftermarket wheels, dirt, professional photo, interior shot and no car, each with one to three hand-written prompts per side. The image embedding itself is reduced to 32 PCA components fit on training photos\ifphotos, which keep \ImgPCAExpl{} of the variance\fi. In the web app a user can upload several photos. Embeddings are averaged over exterior photos ($s_{\text{interior}}<0.5$ and $s_{\text{no car}}<0.5$). Condition scores take the maximum over photos, since damage visible in any one photo counts.
+
+\subsection{Gradient-boosted trees}
+The predictor is an additive ensemble of $M$ regression trees, $\hat f(\bm x)=\sum_{m=1}^{M}\eta\, f_m(\bm x)$, built greedily \citep{friedman2001greedy}. Each new tree minimizes a second-order Taylor expansion of the loss plus an $L_2$ penalty $\lambda$ on its leaf values \citep{chen2016xgboost}. For squared error on log price this means each tree fits the current residuals, and each leaf moves its listings toward their mean residual, shrunk by $\lambda$. The learning rate $\eta$ shrinks every step to reduce overfitting. LightGBM \citep{ke2017lightgbm} makes this fast on hundreds of thousands of rows. It bins features into histograms, grows trees leaf-wise (always splitting the leaf with the largest gain), and finds optimal partitions of categorical values such as the \NModels{} models directly, without one-hot encoding. Missing values, such as no photo, no description or an unknown accident history, are routed down whichever branch reduces the loss more. That is why one model can serve listings with and without photos. For the interval methods we also train quantile GBMs with the pinball loss \citep{koenker1978regression},
+\begin{equation}
+\ell_\tau(y,\hat q)=\max\{\tau(y-\hat q),\ (\tau-1)(y-\hat q)\},
+\end{equation}
+whose population minimizer is the conditional $\tau$-quantile, and a scale GBM $\hat\sigma(\bm x)$ that predicts $|y-\hat f(\bm x)|$ on validation data.
+
+\subsection{Conformal prediction intervals}\label{sec:conformal}
+Let $\mathcal D_{\text{cal}}=\{(\bm x_i,y_i)\}_{i=1}^{n}$ be calibration listings that none of the models saw. Choose a conformity score $S(\bm x,y)$, where larger means $y$ is more surprising given $\bm x$. Compute $S_i=S(\bm x_i,y_i)$ and take the finite-sample-corrected quantile
+\begin{equation}
+\hat Q_{1-\alpha}=S_{(\lceil (n+1)(1-\alpha)\rceil)},
+\end{equation}
+the $\lceil(n+1)(1-\alpha)\rceil$-th smallest score. The prediction set for a new listing is $\mathcal C(\bm x)=\{y: S(\bm x,y)\le\hat Q_{1-\alpha}\}$. If the calibration and test listings are exchangeable, then \citep{vovk2005algorithmic,lei2018distribution}
+\begin{equation}
+1-\alpha\ \le\ \Pr\big(y_{\text{new}}\in\mathcal C(\bm x_{\text{new}})\big)\ \le\ 1-\alpha+\tfrac{1}{n+1}.
+\end{equation}
+(The new score is equally likely to take any of the $n+1$ ranks among the calibration scores.) The guarantee holds whatever the model is and however wrong it is. A bad model gives wide intervals, not invalid ones. We compare four scores:
+\begin{align}
+\text{split:}&\ S=|y-\hat f(\bm x)| &&\Rightarrow\ \mathcal C=[\hat f-\hat Q,\ \hat f+\hat Q],\\
+\text{normalized:}&\ S=\frac{|y-\hat f(\bm x)|}{\hat\sigma(\bm x)} &&\Rightarrow\ \mathcal C=[\hat f-\hat Q\hat\sigma,\ \hat f+\hat Q\hat\sigma],\\
+\text{CQR:}&\ S=\max\{\hat q_{\alpha/2}(\bm x)-y,\ y-\hat q_{1-\alpha/2}(\bm x)\} &&\Rightarrow\ \mathcal C=[\hat q_{\alpha/2}-\hat Q,\ \hat q_{1-\alpha/2}+\hat Q].
+\end{align}
+Split conformal gives every listing the same width in log space. The normalized score \citep{papadopoulos2008normalized} and CQR \citep{romano2019cqr} adapt the width to how predictable a listing is. \emph{Mondrian CQR} \citep{vovk2012conditional} partitions listings into $B=5$ bins by predicted price and computes a separate $\hat Q$ per bin. Coverage then holds within each bin, not only on average. The bins must depend on $\bm x$ alone (here, on $\hat f(\bm x)$), never on the true price. Exponentiating maps a log-space interval to dollars, $[e^{L},e^{U}]$. A fixed width in log space is therefore a fixed \emph{percentage} width.
+
+\paragraph{Verdict.} With the $1-\alpha=80\%$ interval $[L,U]$ and asking price $p$, a listing is underpriced if $\log p<L$, overpriced if $\log p>U$, and fair otherwise. Read as a hypothesis test of ``this listing is priced like comparable listings'', the guarantee says a typically priced listing is flagged with probability at most $20\%$, about $10\%$ in each direction. Choosing $\alpha$ trades false flags against sensitivity, which \cref{sec:results} measures with simulated mispricing.
+
+\subsection{Explanations}
+Grouped permutation importance \citep{breiman2001random} shuffles all columns of one group $G$ (e.g.\ the 32 photo components) jointly across test rows and reports the rise in dollar MAE, $\Delta_G=\mathrm{MAE}(\hat f;\pi_G(X))-\mathrm{MAE}(\hat f;X)$. Shuffling the group's columns together keeps correlated columns from substituting for one another. For individual listings we use TreeSHAP \citep{lundberg2017shap,lundberg2020treeshap}, which decomposes $\hat f(\bm x)=\phi_0+\sum_j\phi_j(\bm x)$ exactly into per-feature contributions. We sum the $\phi_j$ within a group and report $e^{\sum_{j\in G}\phi_j}-1$, the group's percentage effect on price relative to the average listing.

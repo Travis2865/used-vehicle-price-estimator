@@ -1,0 +1,1250 @@
+{
+  "timing": {
+    "build feature matrix": 3.18,
+    "load + features": 6.61,
+    "ladder: core": 3.96,
+    "ladder: tabular": 62.48,
+    "ladder: tabular+kw": 94.07,
+    "ladder: tabular+text": 145.47,
+    "ladder: full": 148.48,
+    "text encoder: tfidf": 104.83,
+    "text encoder: sentence-transformers/all-mpnet-base-v2": 137.73,
+    "sigma model": 3.89,
+    "quantile models alpha=0.2": 112.29,
+    "quantile models alpha=0.1": 84.02,
+    "importance: deployed model": 39.65,
+    "learning curve n=5000 core": 1.34,
+    "learning curve n=5000 tabular": 5.2,
+    "learning curve n=5000 tabular+text": 6.81,
+    "learning curve n=20000 core": 2.86,
+    "learning curve n=20000 tabular": 9.05,
+    "learning curve n=20000 tabular+text": 20.77,
+    "learning curve n=60000 core": 5.12,
+    "learning curve n=60000 tabular": 22.59,
+    "learning curve n=60000 tabular+text": 37.13,
+    "learning curve n=150000 core": 7.13,
+    "learning curve n=150000 tabular": 53.51,
+    "learning curve n=150000 tabular+text": 65.25,
+    "total_s": 1547.4
+  },
+  "photos": {
+    "attempted": 40000,
+    "downloaded": 3,
+    "placeholders": 0,
+    "usable": 3,
+    "usable_rate": 7.5e-05,
+    "probe_success": 0.01,
+    "aborted_dead_urls": true,
+    "top_failure_codes": {
+      "skipped_dead_urls": 39700,
+      "fail:403": 285,
+      "fail:404": 11,
+      "fail:525": 1
+    },
+    "share_high_res": 0.0,
+    "median_original_width": 640.0,
+    "usable_by_split": {
+      "train": 2,
+      "cal": 1
+    },
+    "rows_with_photo_features": 0,
+    "image_encoder": "openai/clip-vit-large-patch14",
+    "pca_explained": null
+  },
+  "text": {
+    "main_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "pca_explained": 0.5604547262191772
+  },
+  "data": {
+    "funnel": {
+      "rows_read": 3000040,
+      "rows_hash_kept": 749334,
+      "rows_used_and_valid": 375609,
+      "after_dedupe": 375603,
+      "final_sample": 300000
+    },
+    "leakage": {
+      "descriptions_nonempty": 0.9819720750441534,
+      "share_with_dollar_amount": 0.27674087145378035
+    },
+    "split_sizes": {
+      "train": 209866,
+      "val": 30207,
+      "test": 30057,
+      "cal": 29870
+    },
+    "price": {
+      "count": 300000.0,
+      "mean": 22198.30405278667,
+      "std": 13087.38854387905,
+      "min": 1000.0,
+      "25%": 13599.0,
+      "50%": 19444.0,
+      "75%": 28495.0,
+      "max": 150000.0
+    },
+    "n_makes": 62,
+    "n_models": 949,
+    "n_trims": 6101,
+    "share_with_photo_url": 0.91745,
+    "share_with_description": 0.9822933077812195,
+    "share_salvage": 0.006886666666666667,
+    "share_accident": 0.15957666666666667,
+    "share_frame_damaged": 0.009996666666666666,
+    "year_range": [
+      1995,
+      2021
+    ],
+    "listed_date_range": [
+      "2011-07-23 00:00:00",
+      "2020-09-13 00:00:00"
+    ]
+  },
+  "meta": {
+    "synthetic": false,
+    "backend": "lightgbm",
+    "env": {
+      "python": "3.12.10",
+      "platform": "win32",
+      "pandas": "3.1.2",
+      "numpy": "2.5.4",
+      "device": "cuda",
+      "sklearn": "1.9.1",
+      "lightgbm": "4.7.0",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.26.0",
+      "sentence_transformers": "6.3.0",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "cpu_count": 16
+    },
+    "n_features_full": 135,
+    "feature_groups": {
+      "core": 4,
+      "derived": 3,
+      "specs": 17,
+      "history": 7,
+      "color": 1,
+      "options": 41,
+      "market": 4,
+      "text_flags": 17,
+      "text_emb": 32,
+      "image_emb": 0,
+      "image_zs": 9
+    },
+    "options_vocab": [
+      "Bluetooth",
+      "Backup Camera",
+      "Alloy Wheels",
+      "Heated Seats",
+      "Navigation System",
+      "Leather Seats",
+      "Sunroof/Moonroof",
+      "Remote Start",
+      "Blind Spot Monitoring",
+      "CarPlay",
+      "Parking Sensors",
+      "Android Auto",
+      "Third Row Seating",
+      "Steel Wheels",
+      "Adaptive Cruise Control",
+      "Quick Order Package",
+      "Premium Package",
+      "Power Package",
+      "Convenience Package",
+      "Tow Package",
+      "Multi Zone Climate Control",
+      "Premium Wheels",
+      "Technology Package",
+      "Heat Package",
+      "Chrome Wheels",
+      "Preferred Package",
+      "Cold Weather Package",
+      "Suspension Package",
+      "Sport Package",
+      "Appearance Package",
+      "SE Package",
+      "Adaptive Suspension",
+      "LE Package",
+      "Memory Package",
+      "Trailer Package",
+      "Comfort Package",
+      "Luxury Package",
+      "Off Road Package",
+      "Driver Assistance Package",
+      "DVD Entertainment System"
+    ],
+    "seed": 42,
+    "splits": {
+      "train": 0.7,
+      "val": 0.1,
+      "cal": 0.1,
+      "test": 0.1
+    },
+    "gbm": {
+      "backend": "auto",
+      "learning_rate": 0.05,
+      "num_leaves": 127,
+      "min_data_in_leaf": 40,
+      "feature_fraction": 0.8,
+      "bagging_fraction": 0.8,
+      "bagging_freq": 1,
+      "lambda_l2": 1.0,
+      "max_rounds": 6000,
+      "early_stopping": 200,
+      "max_categories": 2000,
+      "min_category_count": 15
+    },
+    "conformal_cfg": {
+      "alphas": [
+        0.2,
+        0.1,
+        0.05
+      ],
+      "cqr_alphas": [
+        0.2,
+        0.1
+      ],
+      "verdict_alpha": 0.2,
+      "mondrian_bins": 5
+    }
+  },
+  "ladder": [
+    {
+      "model": "median_mmy",
+      "label": "Median price of make/model/year",
+      "mae": 2960.2028662936127,
+      "median_ae": 1908.7317473485564,
+      "rmse": 5056.614307990008,
+      "mape": 17.154204358361607,
+      "median_ape": 10.024855012427372,
+      "within_10pct": 49.77209967727983,
+      "r2_log": 0.8440707309074572,
+      "rmse_log": 0.23719289131125476,
+      "pi90_coverage": 0.9052799680606847,
+      "pi90_mean_width": 14044.996272976176,
+      "pi90_median_width": 12310.299474412675,
+      "pi90_median_rel_width": 0.6399119202517718,
+      "pi90_winkler": 20983.32541251929,
+      "n_features": NaN,
+      "rounds": NaN
+    },
+    {
+      "model": "hedonic_ridge",
+      "label": "Hedonic ridge regression",
+      "mae": 2870.7730616355493,
+      "median_ae": 1789.5880177302133,
+      "rmse": 4833.896398508863,
+      "mape": 13.842342116034636,
+      "median_ape": 10.011244379679027,
+      "within_10pct": 49.95175832584756,
+      "r2_log": 0.90258532987298,
+      "rmse_log": 0.1874778781448071,
+      "pi90_coverage": 0.9011877432877533,
+      "pi90_mean_width": 12610.150713235387,
+      "pi90_median_width": 11156.09488646164,
+      "pi90_median_rel_width": 0.5797572907037436,
+      "pi90_winkler": 18078.028906490217,
+      "n_features": NaN,
+      "rounds": NaN
+    },
+    {
+      "model": "core",
+      "label": "GBM: make, model, year, mileage",
+      "mae": 2408.237825911485,
+      "median_ae": 1517.0392511174796,
+      "rmse": 4051.567438939252,
+      "mape": 11.61288447760755,
+      "median_ape": 8.414746896941004,
+      "within_10pct": 57.27783877299797,
+      "r2_log": 0.9285001323125193,
+      "rmse_log": 0.16061661412351558,
+      "pi90_coverage": 0.9022523871311176,
+      "pi90_mean_width": 10658.1426373536,
+      "pi90_median_width": 9389.97639347401,
+      "pi90_median_rel_width": 0.48791133429571076,
+      "pi90_winkler": 15471.13587389002,
+      "n_features": 4.0,
+      "rounds": 325.0
+    },
+    {
+      "model": "tabular",
+      "label": "GBM: all tabular",
+      "mae": 1344.8983401990508,
+      "median_ae": 912.0080787626175,
+      "rmse": 2362.8232181556887,
+      "mape": 7.221910970020216,
+      "median_ape": 4.869192325667536,
+      "within_10pct": 78.36111388362113,
+      "r2_log": 0.9666353552567291,
+      "rmse_log": 0.10971881285744206,
+      "pi90_coverage": 0.9024852779718535,
+      "pi90_mean_width": 6907.40152579318,
+      "pi90_median_width": 6080.482290967884,
+      "pi90_median_rel_width": 0.3139715849038126,
+      "pi90_winkler": 9535.952558207178,
+      "n_features": 77.0,
+      "rounds": 2183.0
+    },
+    {
+      "model": "tabular+kw",
+      "label": "+ description keywords",
+      "mae": 1329.6958754899547,
+      "median_ae": 899.0164632460328,
+      "rmse": 2338.77784107644,
+      "mape": 7.144012209734334,
+      "median_ape": 4.776818551601043,
+      "within_10pct": 78.74704727684066,
+      "r2_log": 0.9671623316145952,
+      "rmse_log": 0.10884888980604254,
+      "pi90_coverage": 0.9045147552982666,
+      "pi90_mean_width": 6897.626639361589,
+      "pi90_median_width": 6066.013109620228,
+      "pi90_median_rel_width": 0.3134589387859271,
+      "pi90_winkler": 9475.518258886745,
+      "n_features": 94.0,
+      "rounds": 2925.0
+    },
+    {
+      "model": "tabular+text",
+      "label": "+ description embedding",
+      "mae": 1340.7489094746927,
+      "median_ae": 894.6332072025889,
+      "rmse": 2396.6857807804236,
+      "mape": 7.136262759462408,
+      "median_ape": 4.779579847833189,
+      "within_10pct": 78.64058289250424,
+      "r2_log": 0.967174231452899,
+      "rmse_log": 0.10882916548302128,
+      "pi90_coverage": 0.9029843297734305,
+      "pi90_mean_width": 6847.203561823325,
+      "pi90_median_width": 6018.5851483093975,
+      "pi90_median_rel_width": 0.31114540037676885,
+      "pi90_winkler": 9511.9759511461,
+      "n_features": 126.0,
+      "rounds": 3519.0
+    },
+    {
+      "model": "full",
+      "label": "Full multimodal",
+      "mae": 1340.7489094746927,
+      "median_ae": 894.6332072025889,
+      "rmse": 2396.6857807804236,
+      "mape": 7.136262759462408,
+      "median_ape": 4.779579847833189,
+      "within_10pct": 78.64058289250424,
+      "r2_log": 0.967174231452899,
+      "rmse_log": 0.10882916548302128,
+      "pi90_coverage": 0.9029843297734305,
+      "pi90_mean_width": 6847.203561823325,
+      "pi90_median_width": 6018.5851483093975,
+      "pi90_median_rel_width": 0.31114540037676885,
+      "pi90_winkler": 9511.9759511461,
+      "n_features": 127.0,
+      "rounds": 3519.0
+    }
+  ],
+  "ladder_bootstrap": {
+    "median_mmy->core": {
+      "mae_diff": -551.9650403821279,
+      "mae_diff_ci": [
+        -585.1708135964734,
+        -517.9559853429848
+      ],
+      "rel_change_pct": -18.646189646901732,
+      "rel_change_ci": [
+        -19.62349578910068,
+        -17.670467858083743
+      ],
+      "p_b_not_better": 0.0
+    },
+    "core->tabular": {
+      "mae_diff": -1063.339485712434,
+      "mae_diff_ci": [
+        -1094.9708397084037,
+        -1033.0311358026352
+      ],
+      "rel_change_pct": -44.15425562506372,
+      "rel_change_ci": [
+        -44.9866231774996,
+        -43.30975339040646
+      ],
+      "p_b_not_better": 0.0
+    },
+    "tabular->tabular+kw": {
+      "mae_diff": -15.202464709096148,
+      "mae_diff_ci": [
+        -21.591231407434105,
+        -8.495386043568129
+      ],
+      "rel_change_pct": -1.1303802119977422,
+      "rel_change_ci": [
+        -1.6086943692328368,
+        -0.631789951385819
+      ],
+      "p_b_not_better": 0.0
+    },
+    "tabular->tabular+text": {
+      "mae_diff": -4.149430724358126,
+      "mae_diff_ci": [
+        -12.626552861118949,
+        5.246660505585122
+      ],
+      "rel_change_pct": -0.3085311804120445,
+      "rel_change_ci": [
+        -0.9355048007654395,
+        0.3935621580542104
+      ],
+      "p_b_not_better": 0.191
+    },
+    "tabular+kw->tabular+text": {
+      "mae_diff": 11.053033984738022,
+      "mae_diff_ci": [
+        2.4957010355956415,
+        19.698443535345348
+      ],
+      "rel_change_pct": 0.8312452635581273,
+      "rel_change_ci": [
+        0.18806537990188874,
+        1.47761563174968
+      ],
+      "p_b_not_better": 0.995
+    },
+    "tabular+text->full": {
+      "mae_diff": 0.0,
+      "mae_diff_ci": [
+        0.0,
+        0.0
+      ],
+      "rel_change_pct": 0.0,
+      "rel_change_ci": [
+        0.0,
+        0.0
+      ],
+      "p_b_not_better": 1.0
+    },
+    "median_mmy->full": {
+      "mae_diff": -1619.45395681892,
+      "mae_diff_ci": [
+        -1658.1331677008125,
+        -1578.809761216951
+      ],
+      "rel_change_pct": -54.7075328944125,
+      "rel_change_ci": [
+        -55.45502142238329,
+        -53.918004171316014
+      ],
+      "p_b_not_better": 0.0
+    }
+  },
+  "text_encoders": [
+    {
+      "encoder": "tfidf",
+      "mae": 1345.1731586499525,
+      "median_ae": 891.7931736245876,
+      "rmse": 2410.04838922742,
+      "mape": 7.142510812265337,
+      "median_ape": 4.736808984091025,
+      "within_10pct": 78.71377715673553,
+      "r2_log": 0.9669780041948065,
+      "rmse_log": 0.10915396258826084
+    },
+    {
+      "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+      "mae": 1340.7489094746927,
+      "median_ae": 894.6332072025889,
+      "rmse": 2396.6857807804236,
+      "mape": 7.136262759462408,
+      "median_ape": 4.779579847833189,
+      "within_10pct": 78.64058289250424,
+      "r2_log": 0.967174231452899,
+      "rmse_log": 0.10882916548302128
+    },
+    {
+      "encoder": "sentence-transformers/all-mpnet-base-v2",
+      "mae": 1341.883972824303,
+      "median_ae": 899.0311534932225,
+      "rmse": 2385.5165594991204,
+      "mape": 7.1578583446572654,
+      "median_ape": 4.798509609737109,
+      "within_10pct": 78.67052600059885,
+      "r2_log": 0.9671249812882743,
+      "rmse_log": 0.10891077584044191
+    }
+  ],
+  "photo_subset": {
+    "n_train": 0,
+    "n_val": 0,
+    "n_test": 0,
+    "status": "skipped: not enough listings with usable photos"
+  },
+  "conformal": [
+    {
+      "method": "absolute",
+      "alpha": 0.2,
+      "nominal": 0.8,
+      "coverage": 0.8037062913797118,
+      "mean_width": 4657.234854462432,
+      "median_width": 4093.6368072271,
+      "median_rel_width": 0.21163051315134038,
+      "winkler": 7108.099765269449
+    },
+    {
+      "method": "normalized",
+      "alpha": 0.2,
+      "nominal": 0.8,
+      "coverage": 0.8030408889776092,
+      "mean_width": 4250.098095974617,
+      "median_width": 3503.4300874171076,
+      "median_rel_width": 0.18397976160657753,
+      "winkler": 6473.852617650079
+    },
+    {
+      "method": "cqr",
+      "alpha": 0.2,
+      "nominal": 0.8,
+      "coverage": 0.801011411651196,
+      "mean_width": 4670.799915440068,
+      "median_width": 3651.1681546611217,
+      "median_rel_width": 0.19632817632472635,
+      "winkler": 6930.450202146704
+    },
+    {
+      "method": "mondrian",
+      "alpha": 0.2,
+      "nominal": 0.8,
+      "coverage": 0.8006454403300396,
+      "mean_width": 4654.588849656963,
+      "median_width": 3642.66982607716,
+      "median_rel_width": 0.19509887647763074,
+      "winkler": 6929.055251439551
+    },
+    {
+      "method": "quantile_raw",
+      "alpha": 0.2,
+      "nominal": 0.8,
+      "coverage": 0.6904548025418372,
+      "mean_width": 3783.3039891686494,
+      "median_width": 2901.818629782745,
+      "median_rel_width": 0.1558086935626161,
+      "winkler": 7148.482663889121
+    },
+    {
+      "method": "absolute",
+      "alpha": 0.1,
+      "nominal": 0.9,
+      "coverage": 0.9029843297734305,
+      "mean_width": 6847.203561823325,
+      "median_width": 6018.5851483093975,
+      "median_rel_width": 0.31114540037676885,
+      "winkler": 9511.9759511461
+    },
+    {
+      "method": "normalized",
+      "alpha": 0.1,
+      "nominal": 0.9,
+      "coverage": 0.8993246165618658,
+      "mean_width": 5711.326758236702,
+      "median_width": 4706.245531137087,
+      "median_rel_width": 0.24695598195016566,
+      "winkler": 8130.822574291988
+    },
+    {
+      "method": "cqr",
+      "alpha": 0.1,
+      "nominal": 0.9,
+      "coverage": 0.898625944039658,
+      "mean_width": 6621.739865988926,
+      "median_width": 5131.516345001135,
+      "median_rel_width": 0.27408252097247476,
+      "winkler": 9122.61155490946
+    },
+    {
+      "method": "mondrian",
+      "alpha": 0.1,
+      "nominal": 0.9,
+      "coverage": 0.8985926739195529,
+      "mean_width": 6586.362672617842,
+      "median_width": 5139.202467968618,
+      "median_rel_width": 0.27000872646261753,
+      "winkler": 9125.316946577399
+    },
+    {
+      "method": "quantile_raw",
+      "alpha": 0.1,
+      "nominal": 0.9,
+      "coverage": 0.8185447649466014,
+      "mean_width": 5448.7441463156465,
+      "median_width": 4136.53265377362,
+      "median_rel_width": 0.22042374843480564,
+      "winkler": 9541.433744609689
+    },
+    {
+      "method": "absolute",
+      "alpha": 0.05,
+      "nominal": 0.95,
+      "coverage": 0.9515587051269255,
+      "mean_width": 9436.37306653077,
+      "median_width": 8294.424764699923,
+      "median_rel_width": 0.42880046567630187,
+      "winkler": 12538.826038882298
+    },
+    {
+      "method": "normalized",
+      "alpha": 0.05,
+      "nominal": 0.95,
+      "coverage": 0.949695578401038,
+      "mean_width": 7178.095668881254,
+      "median_width": 5917.564148682268,
+      "median_rel_width": 0.30992805780620825,
+      "winkler": 9950.771786687883
+    }
+  ],
+  "conditional_coverage_spread": {
+    "absolute": 0.23256169201154386,
+    "normalized": 0.03059902145349458,
+    "cqr": 0.04307354721614243,
+    "mondrian": 0.012929560816600905
+  },
+  "app_method": "normalized",
+  "verdicts": {
+    "method": "normalized",
+    "alpha": 0.2,
+    "distribution": {
+      "fair": 0.8030408889776092,
+      "under": 0.099377848754034,
+      "over": 0.09758126226835678
+    },
+    "power": [
+      {
+        "factor": 0.6,
+        "flag_under": 0.9874904348404697,
+        "flag_over": 0.0004657816814718701,
+        "fair": 0.012043783478058356
+      },
+      {
+        "factor": 0.7,
+        "flag_under": 0.9627707356023555,
+        "flag_over": 0.0014638852846258774,
+        "fair": 0.0357653791130186
+      },
+      {
+        "factor": 0.8,
+        "flag_under": 0.8805269987024653,
+        "flag_over": 0.0031939315300928235,
+        "fair": 0.11627906976744186
+      },
+      {
+        "factor": 0.85,
+        "flag_under": 0.7776557873373923,
+        "flag_over": 0.006454403300395915,
+        "fair": 0.2158898093622118
+      },
+      {
+        "factor": 0.9,
+        "flag_under": 0.5703829390824101,
+        "flag_over": 0.014738663206574175,
+        "fair": 0.41487839771101576
+      },
+      {
+        "factor": 0.95,
+        "flag_under": 0.28825232059087735,
+        "flag_over": 0.03589845959343913,
+        "fair": 0.6758492198156836
+      },
+      {
+        "factor": 1.0,
+        "flag_under": 0.099377848754034,
+        "flag_over": 0.09758126226835678,
+        "fair": 0.8030408889776092
+      },
+      {
+        "factor": 1.05,
+        "flag_under": 0.035732108992913465,
+        "flag_over": 0.26123698306550885,
+        "fair": 0.7030309079415776
+      },
+      {
+        "factor": 1.1,
+        "flag_under": 0.01590311741025385,
+        "flag_over": 0.5005489569817347,
+        "fair": 0.48354792560801146
+      },
+      {
+        "factor": 1.15,
+        "flag_under": 0.008750041587650132,
+        "flag_over": 0.6990052234088565,
+        "fair": 0.29224473500349335
+      },
+      {
+        "factor": 1.2,
+        "flag_under": 0.005755730778188109,
+        "flag_over": 0.8166483681006088,
+        "fair": 0.17759590112120305
+      },
+      {
+        "factor": 1.3,
+        "flag_under": 0.0030275809295671557,
+        "flag_over": 0.9184216655022125,
+        "fair": 0.07855075356822037
+      },
+      {
+        "factor": 1.4,
+        "flag_under": 0.001497155404731011,
+        "flag_over": 0.956149981701434,
+        "fair": 0.042352862893835046
+      }
+    ],
+    "profile": {
+      "fair": {
+        "has_accidents": 0.15726375579833984,
+        "frame_damaged": 0.00949971005320549,
+        "kw_cosmetic_damage": 0.01495629083365202,
+        "kw_mechanical_issue": 0.013879106380045414,
+        "kw_branded_title": 0.006090234965085983,
+        "kw_one_owner": 0.3220367133617401,
+        "kw_clean_history": 0.2813108563423157,
+        "img_zs_damage": NaN,
+        "age_years": 5.075357437133789,
+        "mileage": 58046.48601731781
+      },
+      "over": {
+        "has_accidents": 0.1695147007703781,
+        "frame_damaged": 0.011619959026575089,
+        "kw_cosmetic_damage": 0.01807023584842682,
+        "kw_mechanical_issue": 0.017047392204403877,
+        "kw_branded_title": 0.007841800339519978,
+        "kw_one_owner": 0.28946471214294434,
+        "kw_clean_history": 0.24718718230724335,
+        "img_zs_damage": NaN,
+        "age_years": 5.266536712646484,
+        "mileage": 59740.305148312305
+      },
+      "under": {
+        "has_accidents": 0.18364611268043518,
+        "frame_damaged": 0.01139410212635994,
+        "kw_cosmetic_damage": 0.018078340217471123,
+        "kw_mechanical_issue": 0.013056578114628792,
+        "kw_branded_title": 0.009708737954497337,
+        "kw_one_owner": 0.3106796145439148,
+        "kw_clean_history": 0.2698359489440918,
+        "img_zs_damage": NaN,
+        "age_years": 5.55225133895874,
+        "mileage": 61302.545698024776
+      }
+    }
+  },
+  "importance": {
+    "all_listings": [
+      {
+        "group": "core",
+        "mae_increase": 6272.688121870294,
+        "mae_increase_sd": 77.64359710536169,
+        "n_features": 4,
+        "base_mae": 1338.8380805914355
+      },
+      {
+        "group": "specs",
+        "mae_increase": 5458.714534541931,
+        "mae_increase_sd": 29.08975704171037,
+        "n_features": 17,
+        "base_mae": 1338.8380805914355
+      },
+      {
+        "group": "derived",
+        "mae_increase": 885.2191948749493,
+        "mae_increase_sd": 7.746931413765341,
+        "n_features": 3,
+        "base_mae": 1338.8380805914355
+      },
+      {
+        "group": "options",
+        "mae_increase": 224.98248997405184,
+        "mae_increase_sd": 4.787249241495896,
+        "n_features": 41,
+        "base_mae": 1338.8380805914355
+      },
+      {
+        "group": "market",
+        "mae_increase": 218.65623842572595,
+        "mae_increase_sd": 4.158669371074555,
+        "n_features": 4,
+        "base_mae": 1338.8380805914355
+      },
+      {
+        "group": "text_emb",
+        "mae_increase": 100.79376505015269,
+        "mae_increase_sd": 4.191535558810015,
+        "n_features": 32,
+        "base_mae": 1338.8380805914355
+      },
+      {
+        "group": "history",
+        "mae_increase": 72.56022551878648,
+        "mae_increase_sd": 4.412951351668481,
+        "n_features": 7,
+        "base_mae": 1338.8380805914355
+      },
+      {
+        "group": "text_flags",
+        "mae_increase": 14.864040618242976,
+        "mae_increase_sd": 2.2790350963894674,
+        "n_features": 17,
+        "base_mae": 1338.8380805914355
+      },
+      {
+        "group": "color",
+        "mae_increase": 8.4550337809679,
+        "mae_increase_sd": 1.6670074479177468,
+        "n_features": 1,
+        "base_mae": 1338.8380805914355
+      },
+      {
+        "group": "image_zs",
+        "mae_increase": 0.0,
+        "mae_increase_sd": 0.0,
+        "n_features": 1,
+        "base_mae": 1338.8380805914355
+      }
+    ],
+    "shap_all": [
+      {
+        "group": "core",
+        "mean_abs_shap": 0.2815784790733672
+      },
+      {
+        "group": "specs",
+        "mean_abs_shap": 0.22190041051894396
+      },
+      {
+        "group": "derived",
+        "mean_abs_shap": 0.061426128577174104
+      },
+      {
+        "group": "options",
+        "mean_abs_shap": 0.021939648084005725
+      },
+      {
+        "group": "market",
+        "mean_abs_shap": 0.021750233576958208
+      },
+      {
+        "group": "text_emb",
+        "mean_abs_shap": 0.013635277475089462
+      },
+      {
+        "group": "history",
+        "mean_abs_shap": 0.011502839127004094
+      },
+      {
+        "group": "text_flags",
+        "mean_abs_shap": 0.004542969921424051
+      },
+      {
+        "group": "color",
+        "mean_abs_shap": 0.002244634623937226
+      },
+      {
+        "group": "image_zs",
+        "mean_abs_shap": 0.0
+      }
+    ],
+    "top_features_all": {
+      "year": 0.1830071652550999,
+      "horsepower": 0.12499359195529934,
+      "mileage": 0.10833743413009744,
+      "model_name": 0.08488537056053543,
+      "wheel_system": 0.05926102060312915,
+      "age_years": 0.04303258710246307,
+      "trim_name": 0.029984042191118485,
+      "make_name": 0.023545755967170314,
+      "engine_type": 0.02249222414783216,
+      "log_mileage": 0.02169838881763671,
+      "torque_lbft": 0.01611518677390374,
+      "latitude": 0.011095901645808768,
+      "franchise_dealer": 0.010423204422926902,
+      "longitude": 0.009025850930770869,
+      "body_type": 0.008882338450839543,
+      "height_in": 0.008332271798344561,
+      "width_in": 0.008015693078404326,
+      "seller_rating": 0.006820243129584707,
+      "n_options": 0.006468321817858541,
+      "opt_heated_seats": 0.006400837141313108
+    }
+  },
+  "learning_curve": [
+    {
+      "n_train": 5000,
+      "feature_set": "core",
+      "mae": 3555.2621767974683,
+      "median_ape": 11.28717718667972
+    },
+    {
+      "n_train": 5000,
+      "feature_set": "tabular",
+      "mae": 2098.8171073062927,
+      "median_ape": 7.306435053271089
+    },
+    {
+      "n_train": 5000,
+      "feature_set": "tabular+text",
+      "mae": 2185.3912092368837,
+      "median_ape": 7.604443445052043
+    },
+    {
+      "n_train": 20000,
+      "feature_set": "core",
+      "mae": 2780.813775842144,
+      "median_ape": 9.406083223254216
+    },
+    {
+      "n_train": 20000,
+      "feature_set": "tabular",
+      "mae": 1704.5302393190484,
+      "median_ape": 6.021281102451895
+    },
+    {
+      "n_train": 20000,
+      "feature_set": "tabular+text",
+      "mae": 1752.1456043187593,
+      "median_ape": 6.125406063337245
+    },
+    {
+      "n_train": 60000,
+      "feature_set": "core",
+      "mae": 2507.4922125018334,
+      "median_ape": 8.692629341170818
+    },
+    {
+      "n_train": 60000,
+      "feature_set": "tabular",
+      "mae": 1504.2091390008106,
+      "median_ape": 5.401227794918418
+    },
+    {
+      "n_train": 60000,
+      "feature_set": "tabular+text",
+      "mae": 1514.322400934644,
+      "median_ape": 5.3878705011037304
+    },
+    {
+      "n_train": 150000,
+      "feature_set": "core",
+      "mae": 2422.2591887614485,
+      "median_ape": 8.426948981456864
+    },
+    {
+      "n_train": 150000,
+      "feature_set": "tabular",
+      "mae": 1382.4929086201103,
+      "median_ape": 4.974324196858381
+    },
+    {
+      "n_train": 150000,
+      "feature_set": "tabular+text",
+      "mae": 1387.4980453823912,
+      "median_ape": 4.905967850700089
+    },
+    {
+      "n_train": 209866,
+      "feature_set": "core",
+      "mae": 2408.237825911485,
+      "median_ape": 8.414746896941004
+    },
+    {
+      "n_train": 209866,
+      "feature_set": "tabular",
+      "mae": 1344.8983401990508,
+      "median_ape": 4.869192325667536
+    },
+    {
+      "n_train": 209866,
+      "feature_set": "tabular+text",
+      "mae": 1340.7489094746927,
+      "median_ape": 4.779579847833189
+    }
+  ],
+  "errors": {
+    "age_bucket": [
+      {
+        "age_bucket": "0-3y",
+        "n": 10907,
+        "mae": 1454.322130777121,
+        "median_ape": 3.8270089199143134
+      },
+      {
+        "age_bucket": "10y+",
+        "n": 3303,
+        "mae": 1298.6809285955046,
+        "median_ape": 11.309383618831674
+      },
+      {
+        "age_bucket": "3-6y",
+        "n": 11266,
+        "mae": 1290.4418323356347,
+        "median_ape": 4.42715207786579
+      },
+      {
+        "age_bucket": "6-10y",
+        "n": 4581,
+        "mae": 1224.391552379519,
+        "median_ape": 6.713477368685644
+      }
+    ],
+    "price_decile": [
+      {
+        "price_decile": 1,
+        "n": 3006,
+        "mae": 879.4084572543018,
+        "median_ape": 11.357541837248116
+      },
+      {
+        "price_decile": 2,
+        "n": 3007,
+        "mae": 941.825880337881,
+        "median_ape": 7.009568151806142
+      },
+      {
+        "price_decile": 3,
+        "n": 3022,
+        "mae": 939.6199493863267,
+        "median_ape": 5.16657831271495
+      },
+      {
+        "price_decile": 4,
+        "n": 2997,
+        "mae": 936.6968147854255,
+        "median_ape": 4.382583907073786
+      },
+      {
+        "price_decile": 5,
+        "n": 2999,
+        "mae": 1001.3981097385172,
+        "median_ape": 4.103215436014581
+      },
+      {
+        "price_decile": 6,
+        "n": 3004,
+        "mae": 1126.2442429126702,
+        "median_ape": 4.121806025003217
+      },
+      {
+        "price_decile": 7,
+        "n": 3017,
+        "mae": 1341.8350079257489,
+        "median_ape": 4.212463559627774
+      },
+      {
+        "price_decile": 8,
+        "n": 2993,
+        "mae": 1423.9719235000312,
+        "median_ape": 3.7538104604401394
+      },
+      {
+        "price_decile": 9,
+        "n": 3012,
+        "mae": 1781.3133811089049,
+        "median_ape": 3.8844131612804245
+      },
+      {
+        "price_decile": 10,
+        "n": 3000,
+        "mae": 3038.1650532593108,
+        "median_ape": 4.132664216884381
+      }
+    ],
+    "make": [
+      {
+        "make": "Toyota",
+        "n": 2688,
+        "mae": 1065.7139220387714,
+        "median_ape": 4.332750953697561
+      },
+      {
+        "make": "GMC",
+        "n": 1055,
+        "mae": 1513.936552773513,
+        "median_ape": 4.433398185879317
+      },
+      {
+        "make": "Honda",
+        "n": 1838,
+        "mae": 914.1670625497292,
+        "median_ape": 4.479099302856062
+      },
+      {
+        "make": "Jeep",
+        "n": 1541,
+        "mae": 1298.016783232579,
+        "median_ape": 4.483990720618442
+      },
+      {
+        "make": "Nissan",
+        "n": 2359,
+        "mae": 964.9904243260224,
+        "median_ape": 4.513390403796214
+      },
+      {
+        "make": "Kia",
+        "n": 1077,
+        "mae": 890.8862253066538,
+        "median_ape": 4.845460476179665
+      },
+      {
+        "make": "Chevrolet",
+        "n": 3755,
+        "mae": 1341.3595371049769,
+        "median_ape": 4.956715371306459
+      },
+      {
+        "make": "Ford",
+        "n": 4316,
+        "mae": 1484.6968922098536,
+        "median_ape": 4.98627121737535
+      },
+      {
+        "make": "Dodge",
+        "n": 1223,
+        "mae": 1259.0411835428317,
+        "median_ape": 5.0468543856273795
+      },
+      {
+        "make": "Hyundai",
+        "n": 1170,
+        "mae": 939.0131060277502,
+        "median_ape": 5.174008597238487
+      }
+    ],
+    "title_status": [
+      {
+        "title_status": "clean",
+        "n": 29698,
+        "mae": 1338.6066740952701,
+        "median_ape": 4.760263825258326
+      },
+      {
+        "title_status": "salvage",
+        "n": 213,
+        "mae": 1497.3884684859158,
+        "median_ape": 8.958620661861252
+      },
+      {
+        "title_status": "theft_recovered",
+        "n": 105,
+        "mae": 1267.0760971532643,
+        "median_ape": 5.987506245914513
+      },
+      {
+        "title_status": "unknown",
+        "n": 41,
+        "mae": 2267.371483193056,
+        "median_ape": 5.450296185209778
+      }
+    ],
+    "has_accidents": [
+      {
+        "has_accidents": "0.0",
+        "n": 25181,
+        "mae": 1354.7018891709004,
+        "median_ape": 4.580741351960355
+      },
+      {
+        "has_accidents": "1.0",
+        "n": 4835,
+        "mae": 1260.2232616458093,
+        "median_ape": 6.176715322354475
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "typical",
+      "listing_id": "276146318",
+      "vehicle": "2018 Chrysler Pacifica",
+      "mileage": 44447.0,
+      "price": 23440.00000000002,
+      "pred": 23439.997024275286,
+      "lo80": 21668.364828712758,
+      "hi80": 25356.48005012265,
+      "verdict": "fair",
+      "title": "clean",
+      "accident": 1.0,
+      "img_damage": null,
+      "keywords": [
+        "kw_one_owner"
+      ]
+    },
+    {
+      "case": "most_under",
+      "listing_id": "280310738",
+      "vehicle": "1996 Mercury Cougar",
+      "mileage": 62841.0,
+      "price": 1998.9999999999993,
+      "pred": 7588.636600426481,
+      "lo80": 5042.957512984254,
+      "hi80": 11419.371530507713,
+      "verdict": "under",
+      "title": "clean",
+      "accident": 1.0,
+      "img_damage": null,
+      "keywords": []
+    },
+    {
+      "case": "most_over",
+      "listing_id": "278594951",
+      "vehicle": "2015 Chrysler Town & Country",
+      "mileage": 124826.0,
+      "price": 79999.00000000003,
+      "pred": 9689.840408508213,
+      "lo80": 8451.805225382892,
+      "hi80": 11109.225146407109,
+      "verdict": "over",
+      "title": "clean",
+      "accident": 0.0,
+      "img_damage": null,
+      "keywords": [
+        "kw_cosmetic_damage",
+        "kw_clean_history",
+        "kw_well_kept",
+        "kw_warranty"
+      ]
+    },
+    {
+      "case": "salvage",
+      "listing_id": "233387708",
+      "vehicle": "2017 Acura MDX",
+      "mileage": 10360.0,
+      "price": 27999.000000000007,
+      "pred": 27752.391888369846,
+      "lo80": 25732.154807340554,
+      "hi80": 29931.238222845783,
+      "verdict": "fair",
+      "title": "salvage",
+      "accident": 1.0,
+      "img_damage": null,
+      "keywords": [
+        "kw_branded_title",
+        "kw_warranty"
+      ]
+    },
+    {
+      "case": "damage_text",
+      "listing_id": "278556769",
+      "vehicle": "2020 Nissan Altima",
+      "mileage": 8579.0,
+      "price": 17990.00000000001,
+      "pred": 18694.12553549663,
+      "lo80": 17570.318052938503,
+      "hi80": 19889.812380400304,
+      "verdict": "fair",
+      "title": "clean",
+      "accident": 0.0,
+      "img_damage": null,
+      "keywords": [
+        "kw_cosmetic_damage",
+        "kw_one_owner",
+        "kw_clean_history"
+      ]
+    }
+  ],
+  "zeroshot_checks": {}
+}

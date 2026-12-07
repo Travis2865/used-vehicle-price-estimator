@@ -1,0 +1,44 @@
+\section{Data}\label{sec:data}
+
+\paragraph{Source.} We use the \emph{US Used Cars} dataset \citep{mital2020kaggle}: about 3 million listings, 66 columns, crawled from CarGurus in September 2020 (a single 9.98\,GB CSV). Each row has the listing price, make, model, trim, year, mileage, specifications (body type, engine, horsepower, drivetrain, fuel economy, dimensions), history fields (salvage and theft titles, accidents, frame damage, owner count, fleet or taxi use, certified pre-owned status), a list of major options, the dealer's location, the free-text description, and the URL of one main photo.
+
+\paragraph{Cleaning and sampling.} The CSV is streamed in chunks of 200{,}000 rows, so memory use stays flat. A deterministic hash of the listing ID pre-samples rows, which makes the sample reproducible without loading the file twice. We keep used vehicles with a price between \$1{,}000 and \$150{,}000, a model year of 1995 or later, mileage of 350{,}000 or less, and a known make and model. Messy strings are parsed into numbers and option sets. Salvage and theft flags merge into one title-status category, and repeated VINs are dropped. \Cref{tab:funnel} shows the funnel. The final sample of \NFinal{} listings covers \NMakes{} makes, \NModels{} models and \NTrims{} trims from model years \YearMin{}--\YearMax{}, with a median price of \PriceMedian{} (interquartile range \PriceIQRlo{}--\PriceIQRhi{}). \PctDesc{} have a description and \PctPhotoURL{} a photo URL. Accidents are reported for \PctAccident{}, frame damage for \PctFrame{}, and salvage titles for \PctSalvage{}. Listings are split at random into train/validation/calibration/test sets of \NTrain{}/\NVal{}/\NCal{}/\NTest{}. The calibration split is used \emph{only} by the conformal methods. The test split was evaluated once, after all modelling choices were made on validation data.
+
+\begin{table}[t]
+\centering\small
+\caption{Data funnel from the raw crawl to the modelling sample.}
+\label{tab:funnel}
+\begin{tabular}{lr}\toprule
+Step & Listings\\\midrule
+\tabinput{generated/tab_funnel.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Label leakage.} Three columns would leak the answer and are excluded: \texttt{savings\_amount} (computed from the price), \texttt{daysonmarket} (a consequence of the price, not a cause), and the dealer identifiers. The description is a subtler problem. Dealers write the price into the text (``Internet price \$18,995!''), and \PctDollar{} of raw descriptions in our sample contain a dollar amount. Before any text model sees a description, we replace dollar amounts, price-like numbers (``45k'', five-to-seven digits, four digits that are not a model year), phone numbers, e-mail addresses and URLs with placeholder tokens, so the text model cannot read the label.
+
+\paragraph{Photos.} For a random subset of \PhotoAttempted{} listings, the pipeline downloads the main photo. The downloader prefers the 1024$\times$768 variant of each thumbnail. \ifphotos The downloaded photos have a median width of \PhotoMedWidth{} pixels. \PhotoDownloaded{} photos downloaded. The most common failures were \PhotoTopFail. Identical image bytes shared by many listings are stock ``photo coming soon'' placeholders. We remove \PhotoPlaceholders{} of these, leaving \PhotoUsable{} usable photos (\PhotoUsableRate{} of attempts).\else Before the full download, the pipeline probes the first 300 links. Only \PhotoProbe{} of them returned an image, below the 2\% threshold we set in advance, so the pipeline skipped the remaining links as dead. In total \PhotoUsable{} usable photos were downloaded (\PhotoUsableRate{} of attempts), and the failure counts were \PhotoTopFail. \Cref{sec:discussion} explains why the links fail.\fi{} \Cref{fig:data} shows the price distribution and the depreciation pattern the models must learn.
+
+\begin{figure}[t]
+\centering\figfile{fig_data}{\linewidth}
+\caption{(a) Listing prices are right-skewed, roughly log-normal, which motivates modelling $\log(\text{price})$. (b) Price falls with age at a roughly constant percentage rate, with wide spread at every age.}
+\label{fig:data}
+\end{figure}
+
+\paragraph{Feature groups.} The models see eleven groups of inputs (\cref{tab:groups}), which the ablations add or remove together. The full model has \NFeatures{} input columns.
+
+\begin{table}[t]
+\centering\small
+\caption{Input groups. Categorical vocabularies, option lists and PCA projections are fit on the training split only.}
+\label{tab:groups}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Group & Columns\\\midrule
+Core & make, model, model year, mileage\\
+Age \& usage & age at listing, $\log(1+\text{mileage})$, miles per year\\
+Trim \& specs & trim, body type, fuel, transmission, drivetrain, engine type, horsepower, displacement, torque, MPG, seats, tank, length/width/height/wheelbase\\
+History & title status (clean/salvage/theft-recovered), accidents, frame damage, owners, fleet, taxi, certified pre-owned\\
+Color, options, market & listing color; top-\NOptions{} option indicators + count; dealer latitude/longitude, franchise flag, seller rating\\
+Description keywords & lift kit, aftermarket wheels, performance mods, off-road gear, cosmetic damage, rust, mechanical issue, branded title, one owner, clean history, well kept, warranty, certified, new tires, fully loaded; $\log(1+\text{words})$\\
+Description embedding & \TextEncoder{} sentence embedding $\to$ 32-dim PCA\\
+Photo embedding / zero-shot & \ImageEncoder{} image embedding $\to$ 32-dim PCA; probabilities for damage, rust, lifted, aftermarket wheels, dirty, professional photo, interior, no car\\
+\bottomrule\end{tabularx}
+\end{table}

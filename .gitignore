@@ -1,0 +1,41 @@
+# environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# large / regenerable data (the Kaggle CSV is ~10 GB; never commit it)
+data/raw/
+data/processed/
+data/images/
+artifacts/
+smoke/
+
+# LaTeX build files (keep the PDF and generated tables/figures)
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/main.pdf
+report/report_overleaf.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*.log
+
+# local progress tracker
+PROGRESS.md
+data/external/
+
+# run logs (local paths, timings) and macOS metadata files
+data/*.log
+._*
+
+# Word export of the report (made by hand, not kept in sync with the LaTeX)
+report/*.docx

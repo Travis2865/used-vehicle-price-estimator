@@ -1,0 +1,56 @@
+% fairprice.sty: a close look-alike of the NeurIPS 2017 style used by
+% "Attention Is All You Need" (Vaswani et al., 2017): Times, 5.5in x 9in text block,
+% ruled title box, centred author block, numbered bold sections, natbib numeric citations.
+% To use the official file instead, download neurips_2024.sty and replace
+% \usepackage{fairprice} with \usepackage[final]{neurips_2024} in main.tex.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fairprice}[2026/12/06 NeurIPS-like layout]
+
+\RequirePackage[letterpaper, textwidth=5.5in, textheight=9in, top=1in, headheight=12pt, headsep=25pt, footskip=30pt]{geometry}
+\RequirePackage{times}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{microtype}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage{titlesec}
+\RequirePackage{xcolor}
+\RequirePackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor={blue!60!black}]{hyperref}
+\RequirePackage{url}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\renewcommand{\baselinestretch}{1.0}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{6pt plus 1pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt plus 1pt}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{6pt}{0.6em}
+
+% ---------------- title block
+\def\@affilline{}
+\newcommand{\affiliation}[1]{\gdef\@affilline{#1}}
+\renewcommand{\maketitle}{%
+  \par\begingroup
+  \thispagestyle{plain}
+  \vbox{\hsize\textwidth\linewidth\hsize
+    \vskip 0.1in
+    \hrule height 4pt \vskip 0.25in
+    \centering{\LARGE\bfseries \@title\par}
+    \vskip 0.29in \hrule height 1pt \vskip 0.09in
+    \def\and{\end{tabular}\hfil\linebreak[0]\hfil\begin{tabular}[t]{c}\bfseries}
+    \begin{tabular}[t]{c}\bfseries\@author\end{tabular}%
+    \par\vskip 0.06in {\normalsize\@affilline\par}
+    \vskip 0.25in}
+  \endgroup}
+
+\renewenvironment{abstract}{%
+  \vskip 0.075in
+  \centerline{\large\bfseries Abstract}
+  \vspace{0.5ex}
+  \begin{quote}\setlength{\parskip}{4pt}}{\par\end{quote}\vskip 1ex}
+
+\endinput

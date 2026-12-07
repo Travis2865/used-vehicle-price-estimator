@@ -1,0 +1,35 @@
+{
+  // Run and Debug panel (Ctrl+Shift+D): pick one and press F5.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Web app (trained model)",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/app.py",
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal", "justMyCode": true
+    },
+    {
+      "name": "Web app (smoke-test demo model)",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/app.py", "args": ["--smoke"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "Smoke test (synthetic, ~3 min)",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_all.py", "args": ["--smoke"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "Full pipeline (real data)",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_all.py",
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "One stage…",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_all.py",
+      "args": ["--stage", "${input:stage}"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    { "id": "stage", "type": "pickString", "description": "Stage to run",
+      "options": ["download", "prepare", "images", "features", "experiments", "figures", "report"], "default": "report" }
+  ]
+}

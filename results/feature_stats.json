@@ -1,0 +1,12 @@
+{
+  "text": {
+    "sentence-transformers/all-MiniLM-L6-v2": "ok dim=384",
+    "tfidf": "ok dim=256",
+    "sentence-transformers/all-mpnet-base-v2": "ok dim=768"
+  },
+  "image": {
+    "encoder": "openai/clip-vit-large-patch14",
+    "n": 3,
+    "dim": 768
+  }
+}

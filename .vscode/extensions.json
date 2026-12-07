@@ -1,0 +1,13 @@
+{
+  // VS Code shows an "Install recommended extensions" prompt when you open this folder.
+  "recommendations": [
+    "anthropic.claude-code",          // Claude Code: runs the pipeline on your PC (see CLAUDE.md)
+    "ms-python.python",               // Python
+    "ms-python.vscode-pylance",       // Python language server
+    "ms-python.debugpy",              // debugger used by launch.json
+    "james-yu.latex-workshop",        // build + preview the LaTeX report
+    "tamasfe.even-better-toml",       // config.toml highlighting
+    "mechatroner.rainbow-csv",        // readable results/*.csv
+    "ms-toolsai.jupyter"              // optional: poke at data/processed in a notebook
+  ]
+}

@@ -1,0 +1,16 @@
+\section{Training}\label{sec:training}
+
+\paragraph{How the models are trained.} Each GBM is fit with \texttt{lightgbm.train} on the training rows of the feature columns its ablation set allows. Boosting continues until validation $\ell_2$ loss has not improved for 200 rounds (pinball loss for the quantile models), and the best iteration is kept. Categorical fields are integer codes learned on the training split. Values unseen in training become missing values, which LightGBM sends down the learned default branch. Columns that are entirely missing in a training subset, such as photo features when no photos survived, are dropped automatically. The point model, two quantile models per interval level, and the scale model share the hyperparameters in \cref{tab:hparams}. We did not tune these by grid search on the test set: we picked standard LightGBM settings for data of this size, checked them on the validation split, and left them fixed for every ablation so that differences between rows of \cref{tab:ladder} come from the inputs, not from tuning effort.
+
+\begin{table}[t]
+\centering\small
+\caption{Training configuration (identical for every model in the ablations).}
+\label{tab:hparams}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{\hspace{1.2em}}ll@{}}\toprule
+Setting & Value & Setting & Value\\\midrule
+\tabinput{generated/tab_hparams.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Hardware and software.} Experiments ran on a Windows workstation (\GPU) with Python \PyVer{}, \Backend{} \LgbVer{}, PyTorch \TorchVer{}, Hugging Face Transformers \citep{wolf2020transformers}, sentence-transformers and scikit-learn \citep{pedregosa2011sklearn}. The GPU runs only the frozen encoders. The experiment stage took \RuntimeMin{} minutes end to end. The sample, splits and photo subset are fixed by the seed in \texttt{config.toml}.

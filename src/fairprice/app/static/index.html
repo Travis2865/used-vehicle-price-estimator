@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FairPrice: used-car fair price estimator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="wordmark" href="/">FairPrice</a>
+      <p class="tagline">What a used car should cost, with an honest range</p>
+      <p class="card-line" id="cardLine"></p>
+    </div>
+    <div class="lane" aria-hidden="true"></div>
+  </header>
+
+  <div class="notice" id="notice" hidden></div>
+
+  <main class="layout">
+    <form id="listingForm" class="listing" novalidate>
+      <section class="block" aria-labelledby="h-photos">
+        <h2 id="h-photos">Photos</h2>
+        <p class="hint">Exterior shots work best. The model looks for body damage, rust, lift kits and aftermarket wheels.</p>
+        <label class="drop" id="drop">
+          <input type="file" id="photos" accept="image/*" multiple>
+          <span class="drop-text"><strong>Drop photos here</strong> or choose files (up to 12)</span>
+        </label>
+        <ul class="thumbs" id="thumbs" aria-label="Selected photos"></ul>
+      </section>
+
+      <section class="block" aria-labelledby="h-vehicle">
+        <h2 id="h-vehicle">Vehicle</h2>
+        <div class="grid">
+          <label class="f"><span>Make <span class="req" aria-hidden="true">*</span></span>
+            <input id="make_name" list="makes" autocomplete="off" required placeholder="Toyota"></label>
+          <label class="f"><span>Model <span class="req" aria-hidden="true">*</span></span>
+            <input id="model_name" list="models" autocomplete="off" required placeholder="Tacoma"></label>
+          <label class="f"><span>Year <span class="req" aria-hidden="true">*</span></span>
+            <input id="year" type="number" inputmode="numeric" min="1980" max="2030" required placeholder="2017"></label>
+          <label class="f"><span>Mileage <span class="req" aria-hidden="true">*</span></span>
+            <input id="mileage" type="number" inputmode="numeric" min="0" step="1" required placeholder="64000"></label>
+          <label class="f">Trim
+            <input id="trim_name" list="trims" autocomplete="off" placeholder="SR5 Double Cab 4WD"></label>
+          <label class="f">Body type <select id="body_type"></select></label>
+          <label class="f">Drivetrain <select id="wheel_system"></select></label>
+          <label class="f">Fuel <select id="fuel_type"></select></label>
+          <label class="f">Transmission <select id="transmission"></select></label>
+          <label class="f">Engine <select id="engine_type"></select></label>
+          <label class="f">Color <select id="listing_color"></select></label>
+          <label class="f">Horsepower <input id="horsepower" type="number" inputmode="numeric" min="40" max="1200" placeholder="278"></label>
+        </div>
+        <datalist id="makes"></datalist><datalist id="models"></datalist><datalist id="trims"></datalist>
+      </section>
+
+      <section class="block" aria-labelledby="h-history">
+        <h2 id="h-history">Condition and history</h2>
+        <div class="grid">
+          <label class="f">Title
+            <select id="title_status">
+              <option value="clean">Clean</option>
+              <option value="salvage">Salvage or rebuilt</option>
+              <option value="theft_recovered">Theft recovered</option>
+            </select></label>
+          <label class="f">Accident reported
+            <select id="has_accidents"><option value="">Unknown</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+          <label class="f">Frame damage
+            <select id="frame_damaged"><option value="">Unknown</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+          <label class="f">Previous owners <input id="owner_count" type="number" min="1" max="9" placeholder="1"></label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="is_cpo"> Certified pre-owned</label>
+          <label><input type="checkbox" id="fleet"> Former fleet or rental</label>
+          <label><input type="checkbox" id="isCab"> Former taxi</label>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="h-desc">
+        <h2 id="h-desc">Options and description</h2>
+        <fieldset class="opts">
+          <legend>Options and packages</legend>
+          <div class="chips" id="optionChips"></div>
+          <button type="button" class="linkish" id="moreOpts" hidden>Show all options</button>
+        </fieldset>
+        <label class="f wide">Listing description
+          <textarea id="description" rows="6" placeholder="Paste the seller's description. Prices and phone numbers in it are removed before the model reads it."></textarea></label>
+      </section>
+
+      <section class="block" aria-labelledby="h-listing">
+        <h2 id="h-listing">Listing</h2>
+        <div class="grid">
+          <label class="f">Asking price, USD <input id="asking_price" type="number" inputmode="numeric" min="0" placeholder="24500"></label>
+          <label class="f">State <select id="state"><option value="">Unknown</option></select></label>
+          <label class="f">Seller
+            <select id="franchise_dealer"><option value="">Unknown</option><option value="yes">Franchise dealer</option><option value="no">Independent dealer</option></select></label>
+        </div>
+        <div class="actions">
+          <button type="submit" class="go" id="go">Estimate price</button>
+          <button type="button" class="ghost" id="example">Load an example listing</button>
+          <button type="reset" class="ghost" id="clear">Clear</button>
+        </div>
+        <p class="formerr" id="formErr" role="alert"></p>
+      </section>
+    </form>
+
+    <aside class="result" id="result" aria-live="polite">
+      <div class="empty" id="empty">
+        <h2>Estimate</h2>
+        <p>Fill in the vehicle and press <strong>Estimate price</strong>. You will get a fair price, the range it should fall in, and whether the asking price is under, fair or over.</p>
+        <p class="muted">Photos and the seller's description are optional, but they let the model see condition and modifications.</p>
+      </div>
+      <div class="filled" id="filled" hidden>
+        <div class="mode" role="radiogroup" aria-label="Price basis">
+          <button type="button" role="radio" aria-checked="true" data-mode="market_2020">2020 market (training data)</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="today">Today</button>
+        </div>
+        <p class="mode-note" id="modeNote"></p>
+        <p class="eyebrowless">Fair price</p>
+        <p class="price" id="price">$0</p>
+        <p class="range" id="range"></p>
+        <svg class="gauge" id="gauge" role="img" aria-labelledby="gaugeTitle" viewBox="0 0 520 118" preserveAspectRatio="xMidYMid meet">
+          <title id="gaugeTitle">Price range gauge</title>
+        </svg>
+        <p class="verdict" id="verdict" hidden></p>
+
+        <h3>What moved the price</h3>
+        <p class="sub">Effect of each group of inputs relative to the average car in the training data.</p>
+        <ul class="reasons" id="reasons"></ul>
+
+        <div id="photoBlock" hidden>
+          <h3>In the photos</h3>
+          <ul class="scores" id="photoScores"></ul>
+          <p class="sub" id="photoUse"></p>
+        </div>
+        <div id="textBlock" hidden>
+          <h3>In the description</h3>
+          <ul class="tags" id="textFlags"></ul>
+        </div>
+
+        <h3>For comparison</h3>
+        <p class="compare" id="compare"></p>
+        <ul class="warn" id="warnings"></ul>
+        <p class="fine" id="fine"></p>
+      </div>
+    </aside>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+\documentclass[10pt]{article}
+% ------------------------------------------------------------------------------
+%  Final report. Every number comes from generated/macros.tex and the generated
+%  tables, which src/fairprice/report_builder.py writes from results/results.json.
+%  Rebuild with:  python run_all.py --stage report
+% ------------------------------------------------------------------------------
+\usepackage{fairprice}
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepackage{booktabs,multirow,makecell,tabularx}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{nicefrac}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage{xurl}
+\usepackage{cleveref}
+
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+\setlist{itemsep=1pt, topsep=2pt, parsep=1pt}
+\graphicspath{{figures/}}
+
+\newif\ifsynthetic
+\newif\ifphotos
+\input{generated/flags.tex}
+\input{generated/macros.tex}
+
+\ifsynthetic
+  \usepackage{draftwatermark}
+  \SetWatermarkText{SYNTHETIC SMOKE TEST: NOT REAL RESULTS}
+  \SetWatermarkScale{0.38}
+  \SetWatermarkColor[gray]{0.85}
+\fi
+
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother % \input breaks \bottomrule inside tabulars
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\figfile}[2]{\IfFileExists{figures/#1.pdf}{\includegraphics[width=#2]{#1}}{\fbox{\parbox{#2}{\centering Figure #1 not generated in this run.}}}}
+
+\title{\ProjTitle}
+\author{\ProjAuthors}
+\affiliation{\ProjAffil\quad\textbullet\quad Instructor: \ProjInstructor\quad\textbullet\quad Code: \url{\GitHubURL}}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/data}
+\input{sections/method}
+\input{sections/training}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{unsrtnat}
+{\small\setlength{\bibsep}{1.5pt plus 0.5pt}
+\bibliography{references}}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}
