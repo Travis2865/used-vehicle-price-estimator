@@ -17,9 +17,6 @@ Team: Travis Cain, Tyler Cain, Michael Ramming. Instructor: Dr. Houlong Zhuang.
 
 ## Quick start (Windows + NVIDIA GPU, PowerShell)
 
-> The easiest path is **Claude Code in VS Code**: open this folder and tell it
-> *"Follow CLAUDE.md"*. It does steps 1–6 for you and fixes anything that breaks.
-
 1. **Python 3.11 or 3.12** (64-bit) from python.org. Then in this folder:
    ```powershell
    py -3.12 -m venv .venv          # or py -3.11
@@ -84,7 +81,6 @@ src/fairprice/
   report_builder.py          results.json → LaTeX macros/tables → PDF
 report/        main.tex, sections/*.tex, references.bib, fairprice.sty (NeurIPS-style layout)
 tests/         unit tests (leakage scrub, parsers, conformal guarantees, feature builder)
-.vscode/       recommended extensions, launch configs (F5), tasks
 ```
 
 ## The report

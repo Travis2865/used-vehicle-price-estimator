@@ -39,3 +39,7 @@ data/*.log
 
 # Word export of the report (made by hand, not kept in sync with the LaTeX)
 report/*.docx
+
+# local assistant runbook and editor settings (kept on this PC only)
+CLAUDE.md
+.vscode/
